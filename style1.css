@@ -1,0 +1,183 @@
+:root {
+  --bg: #0f172a;
+  --card: rgba(255,255,255,0.08);
+  --text: #f8fafc;
+  --accent: #38bdf8;
+}
+
+body.light {
+  --bg: #ffffff;
+  --text: #111;
+  --card: rgba(0,0,0,0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.4);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 8%;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+}
+
+.btn {
+  background: var(--accent);
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  color: #000;
+  text-decoration: none;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.section {
+  padding: 5rem 8%;
+}
+
+.section.dark {
+  background: rgba(255,255,255,0.03);
+}
+
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 1.5rem;
+}
+
+.skill,
+.project {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.timeline {
+  border-left: 2px solid var(--accent);
+  padding-left: 2rem;
+}
+
+.timeline-item {
+  margin-bottom: 2rem;
+}
+
+.timeline-item span {
+  color: var(--accent);
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* GLITCH TEXT */
+.glitch {
+  position: relative;
+  font-size: 3.5rem;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0.8;
+}
+
+.glitch::before {
+  color: #38bdf8;
+  animation: glitch 2s infinite;
+}
+
+.glitch::after {
+  color: #f43f5e;
+  animation: glitch 1.5s infinite reverse;
+}
+
+@keyframes glitch {
+  0% { clip-path: inset(0 0 90% 0); }
+  50% { clip-path: inset(40% 0 40% 0); }
+  100% { clip-path: inset(90% 0 0 0); }
+}
+.horizontal {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal .project {
+  min-width: 280px;
+  scroll-snap-align: start;
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 20px;
+  transition: transform 0.3s;
+}
+
+.horizontal .project:hover {
+  transform: scale(1.05);
+}
